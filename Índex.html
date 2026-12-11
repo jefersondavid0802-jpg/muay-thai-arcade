@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Muay Thai Arcade</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+#game {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(#202b40 0%, #39445a 55%, #171717 56%);
+  padding: 15px;
+}
+header { text-align: center; }
+h1 { color: #ffcc55; font-size: 22px; margin: 5px; }
+#arena {
+  position: relative;
+  height: 48%;
+  border: 4px solid #ddd;
+  border-bottom: 12px solid #aaa;
+  background: linear-gradient(#53627a 0 70%, #b13d36 70%);
+  overflow: hidden;
+}
+.fighter {
+  position: absolute;
+  bottom: 0;
+  width: 65px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.head {
+  width: 35px; height: 35px;
+  background: #d49a70;
+  border-radius: 50%;
+  border: 3px solid #222;
+}
+.body {
+  width: 48px; height: 48px;
+  background: #eee;
+  border: 3px solid #222;
+}
+.legs {
+  width: 48px; height: 38px;
+  background: #252525;
+  border: 3px solid #111;
+}
+#player { left: 18%; }
+#enemy { right: 18%; transform: scaleX(-1); }
+#enemy .body { background: #bd3434; }
+#controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+#stick {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: #444;
+  border: 3px solid #888;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 65px);
+  gap: 9px;
+}
+button {
+  height: 55px;
+  border: 2px solid white;
+  border-radius: 12px;
+  background: #b52f2f;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  touch-action: none;
+}
+button:active { background: #ff9d36; }
+#message { text-align: center; color: #ffcc55; }
+</style>
+</head>
+<body>
+<div id="game">
+<header>
+<h1>MUAY THAI ARCADE</h1>
+<div>ROUND 1 — 00:00</div>
+<div>❤️❤️❤️❤️❤️　 VS　 ❤️❤️❤️❤️❤️</div>
+</header>
+<div id="arena">
+<div class="fighter" id="player">
+<div class="head"></div><div class="body"></div><div class="legs"></div>
+</div>
+<div class="fighter" id="enemy">
+<div class="head"></div><div class="body"></div><div class="legs"></div>
+</div>
+</div>
+<div id="message">PREPARE-SE PARA LUTAR!</div>
+<div id="controls">
+<div id="stick">✥</div>
+<div class="buttons">
+<button data-action="soco">SOCO</button>
+<button data-action="chute">CHUTE</button>
+<button data-action="joelho">JOELHO</button>
+<button data-action="cotovelo">COTOVELO</button>
+<button data-action="defesa">DEFESA</button>
+</div>
+</div>
+</div>
+<script>
+const player = document.getElementById('player');
+const message = document.getElementById('message');
+let x = 18;
+let attacking = false;
+
+function move(direction) {
+  x = Math.max(0, Math.min(75, x + direction * 2));
+  player.style.left = x + '%';
+}
+
+document.getElementById('stick').addEventListener('touchstart', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  const r = e.currentTarget.getBoundingClientRect();
+  move(t.clientX < r.left + r.width/2 ? -1 : 1);
+});
+document.getElementById('stick').addEventListener('touchmove', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  const r = e.currentTarget.getBoundingClientRect();
+  move(t.clientX < r.left + r.width/2 ? -1 : 1);
+});
+document.querySelectorAll('button').forEach(button => {
+  button.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const action = button.dataset.action;
+    message.textContent = action.toUpperCase() + '!';
+    if (action !== 'defesa') {
+      player.style.transform = 'scaleX(1.15)';
+      setTimeout(() => player.style.transform = '', 180);
+    }
+  });
+});
+</script>
+</body>
+</html>
